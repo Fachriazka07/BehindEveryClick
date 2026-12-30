@@ -69,7 +69,7 @@ const clamp=t=>Math.min(1,Math.max(0,t)),smooth=t=>clamp(t)**2*(3-2*clamp(t))
 let land=[],img=new Image;img.onload=()=>{let c=document.createElement('canvas');c.width=720;c.height=360;let z=c.getContext('2d');z.drawImage(img,0,0,720,360);let a=z.getImageData(0,0,720,360).data
 for(let j=0;j<360;j+=2)for(let i=0;i<720;i+=2)if(a[4*(j*720+i)]<110){let lat=(90-j/2)*Math.PI/180,lon=(i/2-285)*Math.PI/180;land.push([Math.cos(lat)*Math.sin(lon),-Math.sin(lat),Math.cos(lat)*Math.cos(lon)])}last=-1};img.src=earthMap
 function draw(w,h,n,t){
-let c=ctx,s=Math.min(w/820,h/650);c.save();c.translate(w/2,h/2);c.scale(s,s)
+let c=ctx,s=Math.min(w/820,h/(n===4?740:650));c.save();c.translate(w/2,h/2);c.scale(s,s)
 function dot(x,y,r,color='#5bffb9'){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=color;c.fill()}
 function text(str,x,y,size=20){c.font='600 '+size+'px Manrope, sans-serif';c.fillStyle='#e4fff5';c.textAlign='center';c.fillText(str,x,y)}
 function line(a,b,active=true,rev=false){c.beginPath();c.moveTo(...a);c.lineTo(...b);c.strokeStyle=active?'#56ffad':'#608b8055';c.lineWidth=2;c.stroke();if(active){let f=rev?1-t:t;c.shadowBlur=18;c.shadowColor='#41ffad';dot(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,6);c.shadowBlur=0}}
